@@ -1,0 +1,320 @@
+/* Reset básico e variáveis de cores (Tema Claro padrão) */
+:root {
+    --bg-color: #f4f7f6;
+    --card-bg: #ffffff;
+    --primary: #2563eb;
+    --secondary: #475569;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #cbd5e1;
+    --input-bg: #ffffff;
+    --soft-bg: #eef2f7;
+    --sucesso: #16a34a;
+    --perigo: #ef4444;
+}
+
+/* Variáveis sobrescritas quando a classe .dark-mode está ativa no body */
+body.dark-mode {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --primary: #3b82f6;
+    --secondary: #334155;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --input-bg: #0f172a;
+    --soft-bg: #273449;
+    --sucesso: #22c55e;
+    --perigo: #f87171;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    padding: 20px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* ==========================================
+   CABEÇALHO (Flexbox)
+   ========================================== */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background-color: var(--card-bg);
+    padding: 15px 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+    transition: background-color 0.3s;
+}
+
+.topbar h1 {
+    font-size: 1.5rem;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* ==========================================
+   BOTÕES E CAMPOS
+   ========================================== */
+button {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: opacity 0.2s, background-color 0.3s;
+}
+
+button.btn-secundario {
+    background-color: var(--secondary);
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.input-group {
+    display: flex;
+    gap: 8px;
+}
+
+input,
+select {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    background-color: var(--input-bg);
+    color: var(--text-main);
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+/* ==========================================
+   LAYOUT RESPONSIVO (CSS Grid)
+   ========================================== */
+.dashboard-grid {
+    display: grid;
+    /* Cria colunas automáticas de no mínimo 300px */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* O card de moedas ocupa 2 colunas quando há espaço (por causa do gráfico) */
+.card-largo {
+    grid-column: span 2;
+}
+
+/* ==========================================
+   CARDS
+   ========================================== */
+.card {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    transition: background-color 0.3s;
+}
+
+.card h2 {
+    font-size: 1.2rem;
+    border-bottom: 2px solid var(--bg-color);
+    padding-bottom: 10px;
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.destaque {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.dica,
+small {
+    color: var(--text-muted);
+}
+
+/* Pequenos blocos de informação lado a lado */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    gap: 8px;
+}
+
+.info-grid div {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--soft-bg);
+    padding: 8px 10px;
+    border-radius: 6px;
+}
+
+.info-grid span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.positivo {
+    color: var(--sucesso);
+    font-weight: bold;
+}
+
+.negativo {
+    color: var(--perigo);
+    font-weight: bold;
+}
+
+/* Gráfico (Chart.js) */
+.grafico-container {
+    position: relative;
+    height: 220px;
+}
+
+/* Barras do card de nomes (IBGE) */
+.barras {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.barra-linha {
+    display: grid;
+    grid-template-columns: 85px 1fr 70px;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+}
+
+.barra {
+    background-color: var(--soft-bg);
+    border-radius: 4px;
+    height: 10px;
+    overflow: hidden;
+}
+
+.barra div {
+    background-color: var(--primary);
+    height: 100%;
+    border-radius: 4px;
+}
+
+.barra-valor {
+    text-align: right;
+    color: var(--text-muted);
+}
+
+/* Foto do card de cachorro */
+.foto-dog {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.capitalizado {
+    text-transform: capitalize;
+}
+
+/* Citação do card de conselhos */
+.conselho {
+    font-size: 1.1rem;
+    font-style: italic;
+    border-left: 4px solid var(--primary);
+    padding-left: 12px;
+}
+
+/* ==========================================
+   FEEDBACK DE CARREGAMENTO E ERRO
+   ========================================== */
+.loading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 3px solid var(--border-color);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.erro {
+    color: var(--perigo);
+    font-weight: bold;
+}
+
+.rodape {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 25px;
+}
+
+/* ==========================================
+   CELULAR (telas pequenas)
+   ========================================== */
+@media (max-width: 700px) {
+    body {
+        padding: 12px;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .topbar h1 {
+        font-size: 1.2rem;
+    }
+
+    .header-actions button {
+        flex: 1;
+    }
+
+    /* No celular, todos os cards ocupam uma única coluna */
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card-largo {
+        grid-column: auto;
+    }
+}

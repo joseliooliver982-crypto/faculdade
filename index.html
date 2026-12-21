@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Utilidades Diárias</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js (biblioteca de gráficos) via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <header class="topbar">
+        <h1>📊 Dashboard de Utilidades Diárias</h1>
+        <div class="header-actions">
+            <button id="btn-tema" class="btn-secundario">🌙 Modo Escuro</button>
+            <button id="btn-atualizar">🔄 Atualizar Tudo</button>
+        </div>
+    </header>
+
+    <!-- Grid principal do Dashboard -->
+    <main class="dashboard-grid">
+
+        <!-- Card 1: Clima (API Open-Meteo) -->
+        <section class="card">
+            <h2>🌤️ Clima Atual</h2>
+            <div class="input-group">
+                <select id="select-cidade" aria-label="Escolha a cidade">
+                    <option value="-16.6869,-49.2648">Goiânia - GO</option>
+                    <option value="-15.7939,-47.8828">Brasília - DF</option>
+                    <option value="-23.5505,-46.6333">São Paulo - SP</option>
+                    <option value="-22.9068,-43.1729">Rio de Janeiro - RJ</option>
+                    <option value="-12.9714,-38.5014">Salvador - BA</option>
+                    <option value="-3.1190,-60.0217">Manaus - AM</option>
+                </select>
+            </div>
+            <div id="clima-conteudo" class="card-body"></div>
+        </section>
+
+        <!-- Card 2: Cotação de moedas (AwesomeAPI) + gráfico (Chart.js) -->
+        <section class="card card-largo">
+            <h2>💰 Cotação de Moedas</h2>
+            <div class="input-group">
+                <select id="select-moeda" aria-label="Escolha a moeda">
+                    <option value="USD-BRL">Dólar (USD)</option>
+                    <option value="EUR-BRL">Euro (EUR)</option>
+                    <option value="GBP-BRL">Libra (GBP)</option>
+                    <option value="BTC-BRL">Bitcoin (BTC)</option>
+                </select>
+            </div>
+            <div id="moeda-conteudo" class="card-body"></div>
+            <div class="grafico-container">
+                <canvas id="grafico-moeda"></canvas>
+            </div>
+        </section>
+
+        <!-- Card 3: Consulta de CEP (BrasilAPI) -->
+        <section class="card">
+            <h2>📍 Consulta de CEP</h2>
+            <div class="input-group">
+                <input type="text" id="input-cep" placeholder="Digite o CEP (ex: 01001000)" maxlength="8" inputmode="numeric">
+                <button id="btn-buscar-cep">Buscar</button>
+            </div>
+            <div id="cep-conteudo" class="card-body">
+                <p class="dica">Digite um CEP acima para consultar.</p>
+            </div>
+        </section>
+
+        <!-- Card 4: Frequência de nomes (IBGE) -->
+        <section class="card">
+            <h2>👤 Nomes no Brasil (IBGE)</h2>
+            <div class="input-group">
+                <input type="text" id="input-nome" placeholder="Digite um nome (ex: Maria)">
+                <button id="btn-buscar-nome">Buscar</button>
+            </div>
+            <div id="nome-conteudo" class="card-body">
+                <p class="dica">Descubra quantas pessoas nasceram com esse nome por década.</p>
+            </div>
+        </section>
+
+        <!-- Card 5: Foto aleatória de cachorro (Dog API) -->
+        <section class="card">
+            <h2>🐶 Cachorro do Dia</h2>
+            <div id="dog-conteudo" class="card-body"></div>
+            <button id="btn-novo-dog">Outro cachorro</button>
+        </section>
+
+        <!-- Card 6: Conselho aleatório (Advice Slip API) -->
+        <section class="card">
+            <h2>💡 Conselho do Dia</h2>
+            <div id="conselho-conteudo" class="card-body"></div>
+            <button id="btn-novo-conselho">Novo conselho</button>
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        APIs: Open-Meteo · AwesomeAPI · BrasilAPI · IBGE · Dog API · Advice Slip
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
