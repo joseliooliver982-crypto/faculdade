@@ -25,6 +25,11 @@ const btnNovoDog = document.getElementById('btn-novo-dog');
 const conselhoContainer = document.getElementById('conselho-conteudo');
 const btnNovoConselho = document.getElementById('btn-novo-conselho');
 
+const pokemonContainer = document.getElementById('pokemon-conteudo');
+const inputPokemon = document.getElementById('input-pokemon');
+const btnBuscarPokemon = document.getElementById('btn-buscar-pokemon');
+const btnPokemonAleatorio = document.getElementById('btn-pokemon-aleatorio');
+
 // Guarda a instância do gráfico para poder destruí-la e recriá-la
 let graficoMoeda = null;
 
@@ -351,13 +356,96 @@ async function carregarConselho() {
 }
 
 // ==========================================
-// 8. EVENTOS E INICIALIZAÇÃO
+// 8. POKÉDEX (PokéAPI)
+// ==========================================
+
+// Tradução dos tipos e atributos que a PokéAPI devolve em inglês
+const TIPOS_POKEMON = {
+    normal: 'Normal', fire: 'Fogo', water: 'Água', grass: 'Planta', electric: 'Elétrico',
+    ice: 'Gelo', fighting: 'Lutador', poison: 'Veneno', ground: 'Terra', flying: 'Voador',
+    psychic: 'Psíquico', bug: 'Inseto', rock: 'Pedra', ghost: 'Fantasma', dragon: 'Dragão',
+    dark: 'Sombrio', steel: 'Aço', fairy: 'Fada'
+};
+
+const ATRIBUTOS_POKEMON = {
+    hp: 'HP', attack: 'Ataque', defense: 'Defesa',
+    'special-attack': 'Atq. Esp.', 'special-defense': 'Def. Esp.', speed: 'Velocidade'
+};
+
+// Total de Pokémon das 9 gerações (usado no sorteio)
+const TOTAL_POKEMON = 1025;
+
+async function buscarPokemon(termo) {
+    // Aceita nome ("Pikachu") ou número ("25")
+    const busca = String(termo).trim().toLowerCase();
+
+    if (!busca) {
+        mostrarErro(pokemonContainer, 'Digite o nome ou o número de um Pokémon.');
+        return;
+    }
+
+    mostrarLoading(pokemonContainer, 'Consultando a Pokédex...');
+    const url = `https://pokeapi.co/api/v2/pokemon/${encodeURIComponent(busca)}`;
+
+    try {
+        const resposta = await fetch(url);
+
+        // A PokéAPI responde 404 quando o Pokémon não existe
+        if (resposta.status === 404) {
+            throw new Error(`Pokémon "${escaparHTML(busca)}" não encontrado.`);
+        }
+        if (!resposta.ok) {
+            throw new Error('Erro ao conectar com a PokéAPI.');
+        }
+
+        const pokemon = await resposta.json();
+
+        const imagem = pokemon.sprites.other['official-artwork'].front_default || pokemon.sprites.front_default;
+        const tipos = pokemon.types
+            .map(t => `<span class="tipo tipo-${t.type.name}">${TIPOS_POKEMON[t.type.name] || t.type.name}</span>`)
+            .join('');
+
+        // Barras dos atributos base (o máximo possível é 255)
+        const atributos = pokemon.stats.map(s => `
+            <div class="barra-linha">
+                <span class="barra-rotulo">${ATRIBUTOS_POKEMON[s.stat.name] || s.stat.name}</span>
+                <div class="barra"><div style="width: ${(s.base_stat / 255) * 100}%"></div></div>
+                <span class="barra-valor">${s.base_stat}</span>
+            </div>
+        `).join('');
+
+        pokemonContainer.innerHTML = `
+            <div class="pokemon-topo">
+                <img class="foto-pokemon" src="${imagem}" alt="Imagem do Pokémon ${pokemon.name}">
+                <div>
+                    <p><small>#${String(pokemon.id).padStart(4, '0')}</small></p>
+                    <p class="pokemon-nome capitalizado">${pokemon.name}</p>
+                    <div class="tipos">${tipos}</div>
+                    <p><small>Altura: ${pokemon.height / 10} m · Peso: ${pokemon.weight / 10} kg</small></p>
+                </div>
+            </div>
+            <div class="barras">${atributos}</div>
+        `;
+    } catch (erro) {
+        mostrarErro(pokemonContainer, erro.message);
+    }
+}
+
+function buscarPokemonAleatorio() {
+    const numero = Math.floor(Math.random() * TOTAL_POKEMON) + 1;
+    inputPokemon.value = '';
+    buscarPokemon(numero);
+}
+
+// ==========================================
+// 9. EVENTOS E INICIALIZAÇÃO
 // ==========================================
 function atualizarTudo() {
     carregarClima();
     carregarMoeda();
     carregarDog();
     carregarConselho();
+    buscarPokemonAleatorio();
 }
 
 btnTema.addEventListener('click', alternarTema);
@@ -378,6 +466,12 @@ inputNome.addEventListener('keydown', evento => {
 
 btnNovoDog.addEventListener('click', carregarDog);
 btnNovoConselho.addEventListener('click', carregarConselho);
+
+btnBuscarPokemon.addEventListener('click', () => buscarPokemon(inputPokemon.value));
+inputPokemon.addEventListener('keydown', evento => {
+    if (evento.key === 'Enter') buscarPokemon(inputPokemon.value);
+});
+btnPokemonAleatorio.addEventListener('click', buscarPokemonAleatorio);
 
 // Executa ao carregar a página pela primeira vez
 carregarTemaSalvo();

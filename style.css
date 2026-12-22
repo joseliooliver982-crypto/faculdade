@@ -249,6 +249,61 @@ small {
     padding-left: 12px;
 }
 
+/* Card da Pokédex */
+.pokemon-topo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.foto-pokemon {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    background-color: var(--soft-bg);
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.pokemon-nome {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.tipos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 6px 0;
+}
+
+.tipo {
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: white;
+    background-color: #9ca3af;
+}
+
+.tipo-fire { background-color: #f97316; }
+.tipo-water { background-color: #3b82f6; }
+.tipo-grass { background-color: #22c55e; }
+.tipo-electric { background-color: #eab308; }
+.tipo-ice { background-color: #06b6d4; }
+.tipo-fighting { background-color: #b91c1c; }
+.tipo-poison { background-color: #a855f7; }
+.tipo-ground { background-color: #b45309; }
+.tipo-flying { background-color: #818cf8; }
+.tipo-psychic { background-color: #ec4899; }
+.tipo-bug { background-color: #84cc16; }
+.tipo-rock { background-color: #a16207; }
+.tipo-ghost { background-color: #6d28d9; }
+.tipo-dragon { background-color: #4f46e5; }
+.tipo-dark { background-color: #44403c; }
+.tipo-steel { background-color: #64748b; }
+.tipo-fairy { background-color: #f472b6; }
+
 /* ==========================================
    FEEDBACK DE CARREGAMENTO E ERRO
    ========================================== */
