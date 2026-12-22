@@ -2,6 +2,8 @@
 
 Dashboard web responsivo feito com **HTML5**, **CSS3 (Grid e Flexbox)** e **JavaScript** (`fetch`, `async/await` e manipulação do DOM), que consome dados reais de **7 APIs públicas gratuitas**.
 
+🔗 **Site online:** https://joseliooliver982-crypto.github.io/faculdade/
+
 ## 🖼️ Prints da tela
 
 | Desktop (tema claro) | Desktop (modo escuro) | Celular |
@@ -33,6 +35,7 @@ Nenhuma delas precisa de chave ou token.
 ## ⭐ Extras
 
 - **Modo escuro** com a preferência salva no `localStorage`.
+- **Deploy online** no GitHub Pages: https://joseliooliver982-crypto.github.io/faculdade/
 - **Gráfico com [Chart.js](https://www.chartjs.org/)** da cotação dos últimos 7 dias. Ele acompanha as cores do tema.
 
 ## ▶️ Como executar
